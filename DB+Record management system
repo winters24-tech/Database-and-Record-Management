@@ -1,0 +1,104 @@
+import sqlite3
+
+# connect to database
+conn = sqlite3.connect("students.db")
+cursor = conn.cursor()
+
+# create table if it doesn't exist
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    major TEXT,
+    gpa, REAL )
+""")
+conn.commit()
+
+# menu function 
+def menu():
+    print("\nStudent Record Manager")
+    print("1. Add Student")
+    print("2. View Students")
+    print("3. Update Student")
+    print("4. Delete Student")
+    print("5. Exit")
+
+# add student
+def add_student():
+    try:
+        name = input("Enter name: ")
+        major = input("Enter major: ")
+        gpa = float(input("Enter GPA: :"))
+
+        cursor.execute("INSERT INTO students (name, major, gpa) VALUES (?, ?, ?)", (name, major, gpa))
+        conn.commit()
+
+        print("Student added!")
+
+    except:
+        print("Error adding student.")
+
+# view student
+def view_students():
+    cursor.execute("SELECT * FROM students")
+    rows = cursor.fetchall()
+
+    for row in rows:
+        print (row)
+
+#update student
+def update_student():
+    try:
+        student_id = int(input("Enter student ID: "))
+        new_major = input("Enter new major: ")
+        new_gpa = float(input("Enter new GPA: "))
+
+        cursor.execute(
+            "UPDATE students SET major=?, gpa=? WHERE id=?",
+            (new_major, new_gpa, student_id)
+        )
+        conn.commit()
+
+        print("Student updated.")
+
+    except:
+        print("Update error.")
+
+#delete student
+def delete_student():
+    try:
+        student_id = int(inpute("Enter student ID to delete: "))
+
+        cursor.execute("DELETE FROM students WHERE id=?", (student_id,))
+        conn.commit()
+
+        print("Student deleted.")
+
+    except:
+        print("Delete error.")
+
+#main program loop
+while True:
+
+    menu()
+    choice = input("Choose option: ")
+
+    if choice == "1":
+        add_student()
+
+    elif choice == "2":
+        view_students()
+
+    elif choice == "3":
+        update_student()
+
+    elif choice == "4":
+        delete_student()
+
+    elif choice == "5":
+        print("Goodbye!")
+        break
+
+
+    else:
+        print("Invalid choice. \nChoose one of the listed options.")
