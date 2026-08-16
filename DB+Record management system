@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT,
     major TEXT,
-    gpa, REAL )
+    gpa REAL )
 """)
 conn.commit()
 
@@ -67,7 +67,7 @@ def update_student():
 #delete student
 def delete_student():
     try:
-        student_id = int(inpute("Enter student ID to delete: "))
+        student_id = int(input("Enter student ID to delete: "))
 
         cursor.execute("DELETE FROM students WHERE id=?", (student_id,))
         conn.commit()
